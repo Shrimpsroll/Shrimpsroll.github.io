@@ -61,7 +61,7 @@ const POSTS = [
   {
   title: "Carnival Adventure 2026",
     date: "19-1-2026",
-    tags: ["travel", "portrait"],
+    tags: ["Travel", "Portrait"],
     description: "Photos taken with a friend after my first trip",
     images: [
       {
