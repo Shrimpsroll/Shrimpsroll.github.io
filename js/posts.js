@@ -1,63 +1,137 @@
-/*
-  HOW TO ADD A NEW POST:
-  Paste this block at the TOP of the POSTS array:
-
-  {
-    title: "Post Title",
-    date: "2026-12-13",              // Format: YYYY-MM-DD
-    category: "Street",              // Automatically builds sidebar collections
-    details: "50mm · f/2 · Location",// Optional: lens, camera, or location tag
-    description: "Write your caption here.",
-    images: [
-      "images/my-folder/01.jpg",
-      "images/my-folder/02.jpg"
-    ]
-  },
-*/
-
 const POSTS = [
   {
-    title: "Blue Hour on the Coast",
-    date: "2026-12-10",
-    category: "Landscape",
-    details: "50mm · Handheld",
-    description: "Caught the last band of cobalt light before the fog rolled in. Shot handheld as the tide pushed up the rocks.",
+    title: "Wangi Power Station Visit 1",
+    date: "6-11-2026",
+    tags: ["Urbanex", "Landscape"],
+    description: "Shots taken during a visit to Wangi Power Station with a coworker",
     images: [
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=85",
-      "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1200&q=85",
-      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&q=85"
+      {
+        src: "images/6-11-2026/6-11-26 - 3778.jpg",
+      },
+      {
+        src: "images/6-11-2026/6-11-26 - 3813-2.jpg",
+      },
+      {
+        src: "images/6-11-2026/6-11-26 - 3813.jpg",
+      },
+      {
+        src: "images/6-11-2026/6-11-26 - 3856.jpg",
+      },
+      {
+        src: "images/6-11-2026/6-11-26 - 4119.jpg",
+      },
+      {
+        src: "images/6-11-2026/6-11-26 - 3909.jpg",
+      },
+      {
+        src: "images/6-11-2026/6-11-26 - 4190.jpg",
+      },
     ]
   },
   {
-    title: "After Midnight",
-    date: "2026-11-28",
-    category: "Street",
-    details: "ISO 3200 · Rain",
-    description: "Wet pavement reflections and neon spill from an empty intersection just after the last bus went through.",
+  title: "Hotel Wangi Walk For Cindy 2026",
+    date: "7-11-2026",
+    tags: ["Portrait"],
+    description: "Photos taken during an event at Hotel Wangi.",
     images: [
-      "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200&q=85",
-      "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=85"
+      {
+        src: "images/7-11-2026/_DSC4303.jpg",
+      },
+      {
+        src: "images/7-11-2026/_DSC4404.jpg",
+      },
+      {
+        src: "images/7-11-2026/_DSC4442.jpg",
+      },
+      {
+        src: "images/7-11-2026/_DSC4478.jpg",
+      },
+      {
+        src: "images/7-11-2026/_DSC4493.jpg",
+      },
+      {
+        src: "images/7-11-2026/_DSC4504.jpg",
+        alt: "Includes late Isaac"
+      },
+      {
+        src: "images/7-11-2026/_DSC5239.jpg",
+      },
     ]
   },
   {
-    title: "Clear Skies",
-    date: "2026-11-14",
-    category: "Astro",
-    details: "15s · Tripod",
-    description: "Single-frame test away from city glow. Single-image posts automatically hide carousel arrows and progress bars.",
+  title: "Carnival Adventure 2026",
+    date: "19-1-2026",
+    tags: ["travel", "portrait"],
+    description: "Photos taken with a friend after my first trip",
     images: [
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=85"
+      {
+        src: "images/19-1-2026/DSC02421.jpg",
+        alt: "William Mackinnon"
+      },
+      {
+        src: "images/19-1-2026/DSC03141.jpg"
+      },
     ]
   },
   {
-    title: "Morning Commute",
-    date: "2026-10-30",
-    category: "Street",
-    details: "50mm · Hard Shadows",
-    description: "Sharp diagonal light cutting across the station platform before 7 AM.",
+  title: "Geography Trip 2023",
+    date: "11-8-2023",
+    tags: ["Travel", "Landscape"],
+    description: "Photo taken during a whale watching trip at port stephens.",
     images: [
-      "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=85",
-      "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1200&q=85"
+      {
+        src: "images/11-8-2023/001.jpg",
+      }
+    ]
+  },
+  {
+  title: "Wangi Power Station Visit 2",
+    date: "26-11-2026",
+    tags: ["Urbanex"],
+    description: "Photos taken with a mate and his second time exploring the Power Station.",
+    images: [
+      {
+        src: "images/26-11-2026/26-11-2026 - 003.jpg",
+      },
+      {
+        src: "images/26-11-2026/26-11-2026 - 007.jpg",
+      }
     ]
   }
-];
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+]

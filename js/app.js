@@ -1,10 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const feedEl = document.getElementById("feed");
-  const filterListEl = document.getElementById("category-filters");
-  const activeFilterLabelEl = document.getElementById("active-filter-label");
-  const visibleCountEl = document.getElementById("visible-count");
-  const archiveStatsEl = document.getElementById("archive-stats");
-  const copyEmailBtn = document.getElementById("copy-email-btn");
+  const filterNavEl = document.getElementById("category-filters");
+  const totalPhotosEl = document.getElementById("total-photos");
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -19,119 +16,141 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxNext = document.getElementById("lightbox-next");
 
   let activeCategory = "All";
-  let newestFirst = true;
-  let lightboxState = { images: [], index: 0, title: "", details: "" };
+  let currentColCount = getColCount();
+  let activeTrackSyncs = [];
+  let lightboxState = { images: [], index: 0, title: "" };
 
-  // Copy email to clipboard with visual feedback
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", async () => {
-      const email = copyEmailBtn.dataset.email;
-      if (!email) return;
+  // Normalize image entries so posts.js accepts both strings and { src, alt, details }
+  function normalizeImages(post) {
+    const raw = post.images || [];
+    const defaultDetails = post.details || "";
 
-      try {
-        await navigator.clipboard.writeText(email);
-      } catch {
-        const temp = document.createElement("input");
-        temp.value = email;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        temp.remove();
+    return raw.map((item, idx) => {
+      if (typeof item === "string") {
+        return {
+          src: item,
+          alt: `${post.title || "Photograph"} (${idx + 1} of ${raw.length})`,
+          details: defaultDetails
+        };
       }
-
-      const original = copyEmailBtn.textContent;
-      copyEmailBtn.textContent = "Copied!";
-      copyEmailBtn.classList.add("copied");
-      setTimeout(() => {
-        copyEmailBtn.textContent = original;
-        copyEmailBtn.classList.remove("copied");
-      }, 1800);
+      return {
+        src: item.src,
+        alt: item.alt || `${post.title || "Photograph"} (${idx + 1} of ${raw.length})`,
+        details: item.details ?? defaultDetails
+      };
     });
   }
 
-  // Archive totals in sidebar footer
-  const totalPhotos = POSTS.reduce((sum, p) => sum + (p.images ? p.images.length : 0), 0);
-  archiveStatsEl.textContent = `${totalPhotos} Photos`;
+  function getPostTags(post) {
+  const raw = post.tags ?? post.category;
+  if (!raw) return [];
+  const list = Array.isArray(raw) ? raw : [raw];
+  return [...new Set(list.map((t) => String(t).trim()).filter(Boolean))];
+}
 
-  // Format YYYY-MM-DD cleanly without timezone shifting
+  function getColCount() {
+    return window.innerWidth <= 900 ? 1 : 2;
+  }
+
+  function parseDate(dateString) {
+    if (!dateString) return null;
+    const parts = String(dateString).trim().split(/[-/]/).map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+
+    let year, month, day;
+    if (parts[0] > 31) {
+      // YYYY-MM-DD
+      [year, month, day] = parts;
+    } else {
+      // DD-MM-YYYY, DD/MM/YYYY, or DD/MM/YY
+      [day, month, year] = parts;
+      if (year < 100) year += 2000;
+    }
+
+    return new Date(year, month - 1, day);
+  }
+
   function formatDate(dateString) {
-    if (!dateString) return "";
-    const parts = dateString.split("-");
-    if (parts.length !== 3) return dateString;
-    const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    return date
-      .toLocaleDateString("en-AU", { day: "2-digit", month: "short", year: "numeric" })
-      .toUpperCase();
+    const date = parseDate(dateString);
+    if (!date) return dateString || "";
+    return date.toLocaleDateString("en-AU", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
   }
 
-  // Render sidebar category filters with live counts
-  function renderFilters() {
-    const counts = { All: POSTS.length };
-    POSTS.forEach((post) => {
-      if (post.category) {
-        counts[post.category] = (counts[post.category] || 0) + 1;
-      }
-    });
+  function injectStructuredData() {
+    const images = POSTS.flatMap((post) =>
+      normalizeImages(post).map((img) => ({
+        "@type": "ImageObject",
+        name: post.title || "Photograph",
+        description: img.alt || post.description || "",
+        contentUrl: new URL(img.src, window.location.href).href,
+        datePublished: post.date || undefined
+      }))
+    );
 
-    const categories = Object.keys(counts);
-    filterListEl.innerHTML = "";
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ImageGallery",
+      name: document.title,
+      url: window.location.href,
+      associatedMedia: images
+    });
+    document.head.appendChild(script);
+  }
+
+  // Count individual PHOTOS per collection so counts match the footer total
+  function renderFilters() {
+    const photoCounts = { All: 0 };
+
+    POSTS.forEach((post) => {
+  const count = (post.images || []).length;
+  photoCounts.All += count;
+  getPostTags(post).forEach((tag) => {
+    photoCounts[tag] = (photoCounts[tag] || 0) + count;
+  });
+});
+
+    totalPhotosEl.textContent = `${photoCounts.All} ${photoCounts.All === 1 ? "photo" : "photos"}`;
+
+    const categories = Object.keys(photoCounts);
+    filterNavEl.innerHTML = "";
 
     categories.forEach((cat) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `filter-btn${cat === activeCategory ? " active" : ""}`;
 
-      const nameSpan = document.createElement("span");
-      nameSpan.textContent = cat;
+      const nameEl = document.createElement("span");
+      nameEl.textContent = cat;
 
-      const countSpan = document.createElement("span");
-      countSpan.className = "filter-count";
-      countSpan.textContent = String(counts[cat]) ;
+      const countEl = document.createElement("span");
+      countEl.className = "filter-count";
+      countEl.textContent = photoCounts[cat];
 
-      btn.append(nameSpan, countSpan);
+      btn.append(nameEl, countEl);
       btn.addEventListener("click", () => {
         activeCategory = cat;
         renderFilters();
         renderFeed();
       });
 
-      filterListEl.appendChild(btn);
+      filterNavEl.appendChild(btn);
     });
   }
 
-  // Create a single editorial post card with swipeable carousel
-  function createPostCard(post, displayNumber) {
-    const images = post.images || [];
+  // Clean post card: photo -> title + date -> caption (no borders, dots, or grid EXIF)
+  function createPostCard(post) {
+    const images = normalizeImages(post);
     const total = images.length;
     let currentIndex = 0;
 
     const article = document.createElement("article");
     article.className = "post-card";
-
-    // Header
-    const header = document.createElement("div");
-    header.className = "post-header";
-
-    const titleWrap = document.createElement("div");
-    titleWrap.className = "post-title-wrap";
-
-    const indexEl = document.createElement("span");
-    indexEl.className = "post-index";
-    indexEl.textContent = `#${String(displayNumber) }`;
-
-    const titleEl = document.createElement("h2");
-    titleEl.className = "post-title";
-    titleEl.textContent = post.title || "Untitled";
-
-    titleWrap.append(indexEl, titleEl);
-
-    const dateEl = document.createElement("time");
-    dateEl.className = "post-date";
-    dateEl.dateTime = post.date || "";
-    dateEl.textContent = formatDate(post.date);
-
-    header.append(titleWrap, dateEl);
-    article.appendChild(header);
 
     // Carousel
     const carousel = document.createElement("div");
@@ -139,18 +158,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const track = document.createElement("div");
     track.className = "carousel-track";
+    const slideImgs = [];
 
-    images.forEach((src, idx) => {
+    images.forEach((imgData, idx) => {
       const slide = document.createElement("div");
       slide.className = "carousel-slide";
 
       const img = document.createElement("img");
-      img.src = src;
-      img.alt = `${post.title || "Photograph"} — frame ${idx + 1} of ${total}`;
+      img.src = imgData.src;
+      img.alt = imgData.alt;
       img.loading = "lazy";
+      slideImgs.push(img);
 
       slide.addEventListener("click", () =>
-        openLightbox(images, idx, post.title || "Untitled", post.details || "")
+        openLightbox(images, idx, post.title || "Untitled")
       );
       slide.appendChild(img);
       track.appendChild(slide);
@@ -158,11 +179,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     carousel.appendChild(track);
 
-    let dotsContainer;
     if (total > 1) {
       const counterEl = document.createElement("div");
       counterEl.className = "carousel-counter";
-      counterEl.textContent = `1 / ${String(total) }`;
+      counterEl.textContent = `1 / ${total}`;
 
       const prevBtn = document.createElement("button");
       prevBtn.type = "button";
@@ -179,25 +199,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
       carousel.append(counterEl, prevBtn, nextBtn);
 
-      dotsContainer = document.createElement("div");
-      dotsContainer.className = "carousel-dots";
+      const syncTrackHeight = () => {
+        const activeImg = slideImgs[currentIndex];
+        if (activeImg && activeImg.offsetHeight > 0) {
+          track.style.height = `${activeImg.offsetHeight}px`;
+        }
+      };
 
-      const dotButtons = [];
-      for (let i = 0; i < total; i++) {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = `carousel-dot${i === 0 ? " active" : ""}`;
-        dot.setAttribute("aria-label", `Go to frame ${i + 1}`);
-        dot.addEventListener("click", () => goToSlide(i));
-        dotButtons.push(dot);
-        dotsContainer.appendChild(dot);
-      }
+      activeTrackSyncs.push(syncTrackHeight);
+
+      slideImgs.forEach((img, idx) => {
+        img.addEventListener("load", () => {
+          if (idx === currentIndex) syncTrackHeight();
+        });
+      });
+
+      // Sync on initial render in case the first image is already cached
+      requestAnimationFrame(syncTrackHeight);
 
       const updateUI = () => {
-        counterEl.textContent = `${String(currentIndex + 1) } / ${String(total) }`;
+        counterEl.textContent = `${currentIndex + 1} / ${total}`;
         prevBtn.disabled = currentIndex === 0;
         nextBtn.disabled = currentIndex === total - 1;
-        dotButtons.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
+        syncTrackHeight();
       };
 
       const goToSlide = (index) => {
@@ -231,85 +255,168 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     article.appendChild(carousel);
-    if (dotsContainer) article.appendChild(dotsContainer);
 
-    // Body
-    const body = document.createElement("div");
-    body.className = "post-body";
+    // Title + Date flush with image edges
+    const header = document.createElement("div");
+    header.className = "post-header";
 
+    const titleEl = document.createElement("h2");
+    titleEl.className = "post-title";
+    titleEl.textContent = post.title || "Untitled";
+
+    const dateEl = document.createElement("time");
+    dateEl.className = "post-date";
+    dateEl.dateTime = post.date || "";
+    dateEl.textContent = formatDate(post.date);
+
+    header.append(titleEl, dateEl);
+    article.appendChild(header);
+
+    // Short Caption
     if (post.description) {
       const descEl = document.createElement("p");
       descEl.className = "post-description";
       descEl.textContent = post.description;
-      body.appendChild(descEl);
+      article.appendChild(descEl);
     }
 
-    if (post.details || post.category) {
-      const metaRow = document.createElement("div");
-      metaRow.className = "post-footer-meta";
-
-      const detailsEl = document.createElement("span");
-      detailsEl.className = "post-details";
-      detailsEl.textContent = post.details || "";
-      metaRow.appendChild(detailsEl);
-
-      if (post.category) {
-        const tagEl = document.createElement("span");
-        tagEl.className = "post-tag";
-        tagEl.textContent = post.category;
-        metaRow.appendChild(tagEl);
-      }
-
-      body.appendChild(metaRow);
-    }
-
-    article.appendChild(body);
     return article;
   }
 
+  // Distribute newest posts across masonry columns left-to-right
   function renderFeed() {
     feedEl.innerHTML = "";
+    activeTrackSyncs = [];
+    currentColCount = getColCount();
 
-    let postsToRender =
-      activeCategory === "All"
-        ? [...POSTS]
-        : POSTS.filter((p) => p.category === activeCategory);
+    const filtered = (
+  activeCategory === "All"
+    ? [...POSTS]
+    : POSTS.filter((p) => getPostTags(p).includes(activeCategory))
+).sort((a, b) => {
+  const timeA = parseDate(a.date)?.getTime() || 0;
+  const timeB = parseDate(b.date)?.getTime() || 0;
+  return timeB - timeA;
+});
 
-    postsToRender.sort((a, b) => {
-      const dateA = a.date || "";
-      const dateB = b.date || "";
-      return newestFirst ? dateB.localeCompare(dateA) : dateA.localeCompare(dateB);
-    });
+    const columns = [];
+    for (let i = 0; i < currentColCount; i++) {
+      const col = document.createElement("div");
+      col.className = "masonry-col";
+      columns.push(col);
+      feedEl.appendChild(col);
+    }
 
-    postsToRender.forEach((post, idx) => {
-      const displayNumber = newestFirst ? postsToRender.length - idx : idx + 1;
-      feedEl.appendChild(createPostCard(post, displayNumber));
+    filtered.forEach((post, idx) => {
+      columns[idx % currentColCount].appendChild(createPostCard(post));
     });
   }
 
+  // Re-render masonry across breakpoints, or re-sync carousel heights within the same breakpoint
+  window.addEventListener("resize", () => {
+    const nextCols = getColCount();
+    if (nextCols !== currentColCount) {
+      renderFeed();
+    } else {
+      activeTrackSyncs.forEach((sync) => sync());
+    }
+  });
 
+  // Lightbox (displays EXIF / camera details here)
+  const exifCache = new Map();
+  let lightboxRequestId = 0;
 
-  
+  function formatExposureTime(seconds) {
+    if (!seconds || seconds <= 0) return "";
+    if (seconds >= 0.4) {
+      return `${Number(seconds.toFixed(1))}s`;
+    }
+    return `1/${Math.round(1 / seconds)}s`;
+  }
 
-  // Lightbox logic
-  function updateLightbox() {
-    const { images, index, title, details } = lightboxState;
-    lightboxImg.src = images[index];
-    lightboxImg.alt = `${title} (${index + 1} of ${images.length})`;
+  function formatExif(exif) {
+    if (!exif) return "";
+    const parts = [];
+
+    if (exif.FocalLength) {
+      parts.push(`${Math.round(exif.FocalLength)}mm`);
+    }
+    if (exif.FNumber) {
+      parts.push(`f/${Number(exif.FNumber.toFixed(1))}`);
+    }
+    if (exif.ExposureTime) {
+      parts.push(formatExposureTime(exif.ExposureTime));
+    }
+    if (exif.ISO) {
+      parts.push(`ISO ${exif.ISO}`);
+    }
+
+    return parts.join(" · ");
+  }
+
+  async function readExifDetails(src) {
+    // Skip inline SVG placeholders or if library didn't load
+    if (!src || src.startsWith("data:") || typeof window.exifr === "undefined") {
+      return "";
+    }
+    if (exifCache.has(src)) {
+      return exifCache.get(src);
+    }
+
+    try {
+      // Only parse the specific camera tags we need 
+      const data = await window.exifr.parse(src, {
+        tiff: true,
+        xmp: true,
+        pick: ["FocalLength", "FNumber", "ExposureTime", "ISO"]
+      });
+      const formatted = formatExif(data);
+      exifCache.set(src, formatted);
+      return formatted;
+    } catch {
+      exifCache.set(src, "");
+      return "";
+    }
+  }
+
+  async function updateLightbox() {
+    const { images, index, title } = lightboxState;
+    const current = images[index];
+    const requestId = ++lightboxRequestId;
+
+    lightboxImg.src = current.src;
+    lightboxImg.alt = current.alt;
     lightboxTitle.textContent = title;
-    lightboxDetails.textContent = details;
-    lightboxCounter.textContent =
-      images.length > 1
-        ? `${String(index + 1) } / ${String(images.length) }`
-        : "";
+    lightboxCounter.textContent = images.length > 1 ? `${index + 1} / ${images.length}` : "";
 
     const isSingle = images.length <= 1;
     lightboxPrev.classList.toggle("hidden", isSingle);
     lightboxNext.classList.toggle("hidden", isSingle);
+
+    // 1. If manually typed details in posts.js, use those as an override
+    if (current.details) {
+      lightboxDetails.textContent = current.details;
+      lightboxDetails.style.display = "";
+      return;
+    }
+
+    // 2. Otherwise read EXIF automatically from the photo file
+    lightboxDetails.textContent = "";
+    lightboxDetails.style.display = "none";
+
+    const exifText = await readExifDetails(current.src);
+
+    // Prevent an older request from overwriting if the user clicked Next quickly
+    if (requestId !== lightboxRequestId) return;
+
+    if (exifText) {
+      lightboxDetails.textContent = exifText;
+      lightboxDetails.style.display = "";
+    }
   }
 
-  function openLightbox(images, index, title, details) {
-    lightboxState = { images, index, title, details };
+  function openLightbox(images, index, title) {
+    lightboxState = { images, index, title };
     updateLightbox();
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
@@ -346,4 +453,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderFilters();
   renderFeed();
+  injectStructuredData();
 });

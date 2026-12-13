@@ -1,108 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" google-site-verification=Awzfb94q2TmRS_nr7KlqsrHrzAZCMDDJLkVDaXvcKRM>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
 
-  <!-- Primary Google Search Metadata -->
-  <title>Aidan Puller — Photography Portfolio</title>
-  <meta name="description" content="Photography portfolio of Aidan Puller featuring street, landscape, and night photography. Available for collaborations." />
+  <title>Aidan Puller — Photography</title>
+  <meta name="description" content="Bored student and hobbyist photographer from Newcastle, NSW. Follow @shrimpsroll on Instagram or get in touch." />
   <meta name="author" content="Aidan Puller" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://Shrimpsroll.github.io/" />
-  <meta name="theme-color" content="#0e0e0d" />
+  <link rel="canonical" href="https://shrimpsroll.github.io/" />
+  <meta name="theme-color" content="#111110" />
 
-  <!-- Favicons -->
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/ico" href="assets/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
-  <!-- Open Graph / Social & Google Rich Previews -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://Shrimpsroll.github.io/" />
-  <meta property="og:title" content="Aidan Puller — Photography Portfolio" />
-  <meta property="og:description" content="Curated photography journal and portfolio by Aidan Puller." />
-  <meta property="og:image" content="https://Shrimpsroll.github.io/assets/og-preview.jpg" />
+  <meta property="og:url" content="https://shrimpsroll.github.io/" />
+  <meta property="og:title" content="Aidan Puller — Photography" />
+  <meta property="og:description" content="Bored student and hobbyist photographer from Newcastle, NSW. Follow @shrimpsroll on Instagram or get in touch." />
+  <meta property="og:image" content="https://shrimpsroll.github.io/assets/og-preview.jpg" />
 
-  <!-- Google Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Aidan Puller",
-    "jobTitle": "Photographer",
-    "url": "https://Shrimpsroll.github.io/",
-    "image": "https://Shrimpsroll.github.io/assets/og-preview.jpg",
-    "email": "mailto:pulleraidan@gmail.com",
-    "sameAs": [
-      "https://instagram.com/shrimpsroll"
-    ]
-  }
-  </script>
-
-  <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="layout-shell">
-    <!-- Persistent Left Sidebar (Becomes compact top header on mobile) -->
+  <div class="layout">
+    <!-- Persistent Left Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-top">
-        <div class="brand">
-          <span class="brand-kicker">ARCHIVE</span>
+        <header class="brand">
           <h1 class="site-title">Aidan Puller</h1>
-          <p class="site-bio">Bored student and hobbyist photographer based in Newcastle, Australia learning a new skill.</p>
+          <p class="site-bio">
+            Bored student and hobbyist photographer from Newcastle, NSW. Follow @shrimpsroll on Instagram or get in touch.
+          </p>
+
+          <a
+            class="ig-cta"
+            href="https://instagram.com/shrimpsroll"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Follow on Instagram
+            <span class="ig-handle">@shrimpsroll</span>
+          </a>
+        </header>
+
+        <div class="contact-links" aria-label="Contact information">
+          <a href="mailto:pulleraidan@gmail.com">pulleraidan@gmail.com</a>
+          <span class="location-line">Newcastle &amp; Sydney, NSW</span>
         </div>
 
-          <ul class="contact-list">
-            <li>
-              <span class="contact-label">MAIL</span>
-              <a href="mailto:pulleraidan@gmail.com">pulleraidan@gmail.com</a>
-            </li>
-            <li>
-              <span class="contact-label">IG</span>
-              <a href="https://instagram.com/shrimpsroll" target="_blank" rel="noopener noreferrer">@shrimpsroll</a>
-            </li>
-            <li>
-              <span class="contact-label">BASE</span>
-              <span>NSW, Australia</span>
-            </li>
-          </ul>
-        </section>
-
-        <!-- Dynamic Category Filters with Post Counts -->
-        <nav class="filter-section" aria-label="Filter posts by category">
-          <span class="section-label">COLLECTIONS</span>
-          <div id="category-filters" class="filter-list"></div>
-        </nav>
+        <nav id="category-filters" class="filter-nav" aria-label="Filter photos by collection"></nav>
       </div>
 
       <footer class="sidebar-footer">
-        <span id="archive-stats" class="mono-stat"></span>
+        <span id="total-photos"></span>
         <span>&copy; <span id="year"></span> Aidan Puller</span>
       </footer>
     </aside>
 
-    <!-- Main Full-Width Gallery Area -->
-    <div class="content-area">
-      
-
-      <main id="feed" class="feed cols-2" aria-live="polite"></main>
-    </div>
+    <!-- Main Masonry Gallery -->
+    <main id="feed" class="masonry-feed" aria-live="polite">
+      <noscript>
+        <p class="noscript-msg">
+          Enable JavaScript to browse the full gallery, or view recent work on
+          <a href="https://instagram.com/shrimpsroll">Instagram (@shrimpsroll)</a>.
+        </p>
+      </noscript>
+    </main>
   </div>
 
-  <!-- Full-Screen Uncropped Lightbox -->
+  <!-- Lightbox -->
   <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Full screen photo viewer">
-    <button id="lightbox-close" class="lightbox-btn lightbox-close" aria-label="Close viewer">&times;</button>
+    <button id="lightbox-close" class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
     <button id="lightbox-prev" class="lightbox-btn lightbox-nav lightbox-prev" aria-label="Previous photo">&#10094;</button>
 
     <div class="lightbox-content">
       <img id="lightbox-img" src="" alt="" />
-      <div class="lightbox-caption">
-        <div class="lightbox-caption-main">
+      <div class="lightbox-meta">
+        <div class="lightbox-meta-left">
           <span id="lightbox-title" class="lightbox-title"></span>
           <span id="lightbox-details" class="lightbox-details"></span>
         </div>
@@ -113,7 +94,7 @@
     <button id="lightbox-next" class="lightbox-btn lightbox-nav lightbox-next" aria-label="Next photo">&#10095;</button>
   </div>
 
-  <!-- posts.js MUST load before app.js -->
+  <script src="https://cdn.jsdelivr.net/npm/exifr@7/dist/full.umd.js"></script>
   <script src="js/posts.js"></script>
   <script src="js/app.js"></script>
 </body>
