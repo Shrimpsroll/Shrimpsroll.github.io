@@ -4,8 +4,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const activeFilterLabelEl = document.getElementById("active-filter-label");
   const visibleCountEl = document.getElementById("visible-count");
   const archiveStatsEl = document.getElementById("archive-stats");
-  const sortToggleBtn = document.getElementById("sort-toggle");
-  const densityBtns = document.querySelectorAll(".density-btn");
   const copyEmailBtn = document.getElementById("copy-email-btn");
 
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -53,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Archive totals in sidebar footer
   const totalPhotos = POSTS.reduce((sum, p) => sum + (p.images ? p.images.length : 0), 0);
-  archiveStatsEl.textContent = `${POSTS.length} POSTS // ${totalPhotos} FRAMES`;
+  archiveStatsEl.textContent = `${totalPhotos} Photos`;
 
   // Format YYYY-MM-DD cleanly without timezone shifting
   function formatDate(dateString) {
@@ -88,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const countSpan = document.createElement("span");
       countSpan.className = "filter-count";
-      countSpan.textContent = String(counts[cat]).padStart(2, "0");
+      countSpan.textContent = String(counts[cat]) ;
 
       btn.append(nameSpan, countSpan);
       btn.addEventListener("click", () => {
@@ -119,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const indexEl = document.createElement("span");
     indexEl.className = "post-index";
-    indexEl.textContent = `#${String(displayNumber).padStart(2, "0")}`;
+    indexEl.textContent = `#${String(displayNumber) }`;
 
     const titleEl = document.createElement("h2");
     titleEl.className = "post-title";
@@ -164,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (total > 1) {
       const counterEl = document.createElement("div");
       counterEl.className = "carousel-counter";
-      counterEl.textContent = `01 / ${String(total).padStart(2, "0")}`;
+      counterEl.textContent = `1 / ${String(total) }`;
 
       const prevBtn = document.createElement("button");
       prevBtn.type = "button";
@@ -196,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const updateUI = () => {
-        counterEl.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        counterEl.textContent = `${String(currentIndex + 1) } / ${String(total) }`;
         prevBtn.disabled = currentIndex === 0;
         nextBtn.disabled = currentIndex === total - 1;
         dotButtons.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
@@ -283,33 +281,15 @@ document.addEventListener("DOMContentLoaded", () => {
       return newestFirst ? dateB.localeCompare(dateA) : dateA.localeCompare(dateB);
     });
 
-    activeFilterLabelEl.textContent =
-      activeCategory === "All" ? "All Posts" : activeCategory;
-    visibleCountEl.textContent = `${postsToRender.length} ${postsToRender.length === 1 ? "ENTRY" : "ENTRIES"}`;
-
     postsToRender.forEach((post, idx) => {
       const displayNumber = newestFirst ? postsToRender.length - idx : idx + 1;
       feedEl.appendChild(createPostCard(post, displayNumber));
     });
   }
 
-  // Sort toggle
-  sortToggleBtn.addEventListener("click", () => {
-    newestFirst = !newestFirst;
-    sortToggleBtn.textContent = newestFirst ? "Newest First" : "Oldest First";
-    renderFeed();
-  });
 
-  // 2-Column / 3-Column density toggle
-  densityBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      densityBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const cols = btn.dataset.cols;
-      feedEl.classList.toggle("cols-2", cols === "2");
-      feedEl.classList.toggle("cols-3", cols === "3");
-    });
-  });
+
+  
 
   // Lightbox logic
   function updateLightbox() {
@@ -320,7 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
     lightboxDetails.textContent = details;
     lightboxCounter.textContent =
       images.length > 1
-        ? `${String(index + 1).padStart(2, "0")} / ${String(images.length).padStart(2, "0")}`
+        ? `${String(index + 1) } / ${String(images.length) }`
         : "";
 
     const isSingle = images.length <= 1;

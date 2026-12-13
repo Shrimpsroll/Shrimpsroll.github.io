@@ -1,18 +1,17 @@
 :root {
-  --bg: #0e0e0d;
-  --surface: #151513;
-  --surface-hover: #1b1b18;
-  --border: #262623;
-  --border-strong: #3a3934;
-  --text-primary: #f0ece4;
-  --text-secondary: #9c978c;
-  --text-muted: #6c685f;
-  --accent: #e07a3f;
-  --accent-soft: rgba(224, 122, 63, 0.14);
-  --sidebar-width: 295px;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --bg: #111111;
+  --surface: #111111;
+  --border: #222222;
+  --border-strong: #c8c8c2;
+  --text-primary: #ececec;
+  --text-secondary: #8a8a8a;
+  --text-muted: #8a8a85;
+  --accent: #141414;
+  --accent-soft: transparent;
+  --sidebar-width: 260px;
+  --font-serif: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 }
 
 *,
