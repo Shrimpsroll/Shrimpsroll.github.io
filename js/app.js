@@ -304,6 +304,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const article = document.createElement("article");
     article.className = "post-card";
     article.dataset.postSlug = postSlug;
+    if (post.featured) {
+      article.classList.add("post-card--featured");
+    }
 
     // Carousel
     const carousel = document.createElement("div");
@@ -369,8 +372,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const syncTrackHeight = () => {
         const activeImg = slideImgs[currentIndex];
-        if (activeImg && activeImg.offsetHeight > 0) {
-          track.style.height = `${activeImg.offsetHeight}px`;
+        if (activeImg && activeImg.complete && activeImg.naturalHeight > 0) {
+          track.style.height = `${activeImg.getBoundingClientRect().height}px`;
+        } else {
+          track.style.height = "";
         }
       };
 
@@ -471,6 +476,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Distribute newest posts across masonry columns left-to-right
+  // Distribute newest posts across masonry columns, breaking for full-width featured posts
   function renderFeed() {
     feedEl.innerHTML = "";
     activeTrackSyncs = [];
@@ -486,19 +492,40 @@ document.addEventListener("DOMContentLoaded", () => {
       return timeB - timeA;
     });
 
-    const columns = [];
-    for (let i = 0; i < currentColCount; i++) {
-      const col = document.createElement("div");
-      col.className = "masonry-col";
-      columns.push(col);
-      feedEl.appendChild(col);
-    }
+    let currentGroupCols = null;
+    let groupIdx = 0;
+
+    const ensureMasonryGroup = () => {
+      if (currentGroupCols) return;
+      const group = document.createElement("div");
+      group.className = "masonry-group";
+      currentGroupCols = [];
+
+      for (let i = 0; i < currentColCount; i++) {
+        const col = document.createElement("div");
+        col.className = "masonry-col";
+        currentGroupCols.push(col);
+        group.appendChild(col);
+      }
+
+      feedEl.appendChild(group);
+      groupIdx = 0;
+    };
 
     filtered.forEach((post, idx) => {
       const isPriorityPost = idx < 2;
-      columns[idx % currentColCount].appendChild(createPostCard(post, isPriorityPost));
+      const card = createPostCard(post, isPriorityPost);
+
+      if (post.featured && currentColCount > 1) {
+        currentGroupCols = null; // Close current 2-col group
+        feedEl.appendChild(card); // Render full-width
+      } else {
+        ensureMasonryGroup();
+        currentGroupCols[groupIdx % currentColCount].appendChild(card);
+        groupIdx++;
+      }
     });
-  }
+  } 
 
   // Re-render masonry across breakpoints, or re-sync carousel heights within the same breakpoint
   window.addEventListener("resize", () => {

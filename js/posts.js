@@ -22,6 +22,7 @@
          description: "Caption just for this shot.",    // Optional — shown ONLY when maximized in lightbox (\n supported)
          details: "13mm · f/1.4 · 1/60s · ISO 800",     // Optional — overrides post details & auto-EXIF for this photo
          fullSrc: "images/20-12-2026/custom-full.jpg"   // Optional — manual download override (disables auto web/ lookup)
+         featured: true
        }
      ]
    },
@@ -40,6 +41,7 @@ const POSTS = [
     date: "06-11-2026",
     tags: ["Urbanex"],
     description: "Thanks to Jackson Marshal for touring me",
+    featured: true,
     images: [
       {
         src: "images/06-11-2026/06-11-2026 - 001.jpg",
