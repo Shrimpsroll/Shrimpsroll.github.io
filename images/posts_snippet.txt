@@ -1,0 +1,113 @@
+// Auto-generated post blocks — copy what you need into js/posts.js
+
+  {
+    title: "06-11-2026",
+    date: "06-11-2026",
+    tags: ["Tag"],
+    description: "",
+    images: [
+      {
+        src: "images/06-11-2026/06-11-2026 - 001.jpg",
+      },
+      {
+        src: "images/06-11-2026/06-11-2026 - 002.jpg",
+      },
+      {
+        src: "images/06-11-2026/06-11-2026 - 003.jpg",
+      },
+      {
+        src: "images/06-11-2026/06-11-2026 - 004.jpg",
+      },
+    ]
+  },
+
+  {
+    title: "07-11-2026",
+    date: "07-11-2026",
+    tags: ["Tag"],
+    description: "",
+    images: [
+      {
+        src: "images/07-11-2026/07-11-2026 - 001.jpg",
+      },
+      {
+        src: "images/07-11-2026/07-11-2026 - 002.jpg",
+      },
+      {
+        src: "images/07-11-2026/07-11-2026 - 003.jpg",
+      },
+      {
+        src: "images/07-11-2026/07-11-2026 - 004.jpg",
+      },
+    ]
+  },
+
+  {
+    title: "08-12-2026",
+    date: "08-12-2026",
+    tags: ["Tag"],
+    description: "",
+    images: [
+      {
+        src: "images/08-12-2026/08-12-2026 - 001.jpg",
+      },
+    ]
+  },
+
+  {
+    title: "11-05-2026",
+    date: "11-05-2026",
+    tags: ["Tag"],
+    description: "",
+    images: [
+      {
+        src: "images/11-05-2026/11-05-2026 - 001.jpg",
+      },
+      {
+        src: "images/11-05-2026/11-05-2026 - 002.jpg",
+      },
+    ]
+  },
+
+  {
+    title: "11-08-2023",
+    date: "11-08-2023",
+    tags: ["Tag"],
+    description: "",
+    images: [
+      {
+        src: "images/11-08-2023/11-08-2023 - 001.jpg",
+      },
+    ]
+  },
+
+  {
+    title: "22-03-2024",
+    date: "22-03-2024",
+    tags: ["Tag"],
+    description: "",
+    images: [
+      {
+        src: "images/22-03-2024/22-03-2024 - 001.jpg",
+      },
+      {
+        src: "images/22-03-2024/22-03-2024 - 002.jpg",
+      },
+    ]
+  },
+
+  {
+    title: "26-11-2026",
+    date: "26-11-2026",
+    tags: ["Tag"],
+    description: "",
+    images: [
+      {
+        src: "images/26-11-2026/26-11-2026 - 003.jpg",
+      },
+      {
+        src: "images/26-11-2026/26-11-2026 - 007.jpg",
+      },
+    ]
+  },
+

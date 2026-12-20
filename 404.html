@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Aidan Puller Photography</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#111110" />
+
+  <link rel="icon" type="image/ico" href="/assets/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .not-found {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      gap: 0.75rem;
+    }
+
+    .not-found-code {
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .not-found-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .not-found-msg {
+      max-width: 38ch;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .not-found-actions {
+      margin-top: 0.75rem;
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .not-found-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.58rem 1rem;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .not-found-btn:hover {
+      background: #22221f;
+      border-color: var(--text-muted);
+    }
+
+    .not-found-btn.primary {
+      background: var(--text-primary);
+      color: var(--bg);
+      border-color: var(--text-primary);
+    }
+
+    .not-found-btn.primary:hover {
+      opacity: 0.88;
+    }
+  </style>
+</head>
+<body>
+  <main class="not-found">
+    <span class="not-found-code">404</span>
+    <h1 class="not-found-title">Page not found</h1>
+    <p class="not-found-msg">
+      This link doesn't lead anywhere — the photo may have been moved or the URL has a typo.
+    </p>
+    <div class="not-found-actions">
+      <a class="not-found-btn primary" href="/">Back to gallery</a>
+      <a class="not-found-btn" href="https://instagram.com/shrimpsroll" target="_blank" rel="noopener noreferrer">@shrimpsroll</a>
+    </div>
+  </main>
+</body>
+</html>

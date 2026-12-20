@@ -1,27 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" google-site-verification=Awzfb94q2TmRS_nr7KlqsrHrzAZCMDDJLkVDaXvcKRM>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+  <meta name="google-site-verification" content="Awzfb94q2TmRS_nr7KlqsrHrzAZCMDDJLkVDaXvcKRM" />
 
   <title>Aidan Puller — Photography</title>
-  <meta name="description" content="Bored student and hobbyist photographer from Newcastle, NSW. Follow @shrimpsroll on Instagram or get in touch." />
+  <!--Google Search stuff-->
+  <meta name="description" content="Bored Biology student and hobbyist photographer from Newcastle, NSW. Follow @shrimpsroll on Instagram or get in touch." />
   <meta name="author" content="Aidan Puller" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://shrimpsroll.github.io/" />
   <meta name="theme-color" content="#111110" />
 
+  <!--Favicon-->
   <link rel="icon" type="image/ico" href="assets/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
+  <!--More google search stuff-->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shrimpsroll.github.io/" />
   <meta property="og:title" content="Aidan Puller — Photography" />
-  <meta property="og:description" content="Bored student and hobbyist photographer from Newcastle, NSW. Follow @shrimpsroll on Instagram or get in touch." />
+  <meta property="og:description" content="Bored Biology student and hobbyist photographer from Newcastle, NSW. Follow @shrimpsroll on Instagram or get in touch." />
   <meta property="og:image" content="https://shrimpsroll.github.io/assets/og-preview.jpg" />
 
+  <!--fonts-->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
@@ -30,33 +34,74 @@
 </head>
 <body>
   <div class="layout">
-    <!-- Persistent Left Sidebar -->
+    <!-- Persistent Left Sidebar / top nav menu for mobile -->
     <aside class="sidebar">
       <div class="sidebar-top">
         <header class="brand">
           <h1 class="site-title">Aidan Puller</h1>
           <p class="site-bio">
-            Bored student and hobbyist photographer from Newcastle, NSW. Follow @shrimpsroll on Instagram or get in touch.
+            Bored Biology student and hobbyist photographer from Newcastle, NSW. Follow @shrimpsroll on Instagram or get in touch.
           </p>
 
-          <a
-            class="ig-cta"
-            href="https://instagram.com/shrimpsroll"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Follow on Instagram
-            <span class="ig-handle">@shrimpsroll</span>
-          </a>
+          <!-- Social CTAs -->
+          <div class="social-links">
+            <a
+              class="social-btn"
+              href="https://instagram.com/shrimpsroll"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram (@shrimpsroll)"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <!-- Replace with your actual LinkedIn URL -->
+            <a
+              class="social-btn"
+              href="https://www.linkedin.com/in/your-linkedin-handle"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
         </header>
 
+        <!-- Contact info -->
+<!-- Contact info -->
         <div class="contact-links" aria-label="Contact information">
-          <a href="mailto:pulleraidan@gmail.com">pulleraidan@gmail.com</a>
+          <button
+            id="copy-email"
+            class="copy-email-btn"
+            type="button"
+            data-email="pulleraidan@gmail.com"
+            title="Click to copy email"
+            aria-label="Copy email address pulleraidan@gmail.com"
+          >
+            <span>pulleraidan@gmail.com</span>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
           <span class="location-line">Newcastle &amp; Sydney, NSW</span>
         </div>
 
         <nav id="category-filters" class="filter-nav" aria-label="Filter photos by collection"></nav>
       </div>
+
+      <footer class="sidebar-footer">
 
       <footer class="sidebar-footer">
         <span id="total-photos"></span>
@@ -75,23 +120,55 @@
     </main>
   </div>
 
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Toast notification for copied links -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <!-- Lightbox -->
   <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Full screen photo viewer">
-    <button id="lightbox-close" class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
-    <button id="lightbox-prev" class="lightbox-btn lightbox-nav lightbox-prev" aria-label="Previous photo">&#10094;</button>
+    <button id="lightbox-share" class="lightbox-btn lightbox-share" type="button" aria-label="Copy link to photo" title="Copy link to photo">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+    </button>
+    <a id="lightbox-download" class="lightbox-btn lightbox-download" href="" download aria-label="Download photo" title="Download photo">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+    </a>
+    <button id="lightbox-close" class="lightbox-btn lightbox-close" type="button" aria-label="Close">&times;</button>
+    <button id="lightbox-prev" class="lightbox-btn lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">&#10094;</button>
 
     <div class="lightbox-content">
       <img id="lightbox-img" src="" alt="" />
       <div class="lightbox-meta">
-        <div class="lightbox-meta-left">
-          <span id="lightbox-title" class="lightbox-title"></span>
-          <span id="lightbox-details" class="lightbox-details"></span>
+        <div class="lightbox-meta-row">
+          <div class="lightbox-meta-left">
+            <span id="lightbox-title" class="lightbox-title"></span>
+            <span id="lightbox-details" class="lightbox-details"></span>
+          </div>
+          <span id="lightbox-counter" class="lightbox-counter"></span>
         </div>
-        <span id="lightbox-counter" class="lightbox-counter"></span>
+        <p id="lightbox-description" class="lightbox-description"></p>
+        <p class="lightbox-download-note">
+          Free for personal use &middot; Please credit
+          <a href="https://instagram.com/shrimpsroll" target="_blank" rel="noopener noreferrer">@shrimpsroll</a>
+          if reposting
+        </p>
       </div>
+      <div id="lightbox-thumbs" class="lightbox-thumbs" aria-label="Post thumbnails"></div>
     </div>
 
-    <button id="lightbox-next" class="lightbox-btn lightbox-nav lightbox-next" aria-label="Next photo">&#10095;</button>
+    <button id="lightbox-next" class="lightbox-btn lightbox-nav lightbox-next" type="button" aria-label="Next photo">&#10095;</button>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/exifr@7/dist/full.umd.js"></script>
