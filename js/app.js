@@ -944,6 +944,88 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   // Handle shared deep links on initial page load (?tag=..., ?post=..., &photo=...)
+  function scrollToDeepLinkedCard(cardEl) {
+    const col = cardEl.closest(".masonry-col");
+    const pendingImgs = [];
+
+    // Eager-load cover photos in the same column above (and including) the target card
+    if (col) {
+      for (const child of col.children) {
+        const firstImg = child.querySelector(".carousel-slide img");
+        if (firstImg) {
+          firstImg.loading = "eager";
+          if (!firstImg.complete) {
+            pendingImgs.push(firstImg);
+          }
+        }
+        if (child === cardEl) break;
+      }
+    }
+
+    const scrollToCard = (behavior = "auto") => {
+      cardEl.scrollIntoView({ behavior, block: "start" });
+    };
+
+    // Initial jump
+    requestAnimationFrame(() => scrollToCard("auto"));
+
+    if (pendingImgs.length === 0) return;
+
+    let done = false;
+    let remaining = pendingImgs.length;
+
+    const cleanup = () => {
+      if (done) return;
+      done = true;
+      observer?.disconnect();
+      clearTimeout(safetyTimer);
+      window.removeEventListener("wheel", cleanup);
+      window.removeEventListener("touchstart", cleanup);
+      window.removeEventListener("keydown", onUserKey);
+    };
+
+    const onUserKey = (e) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Space", "Home", "End"].includes(e.code)) {
+        cleanup();
+      }
+    };
+
+    // Stop adjusting if the user starts scrolling manually
+    window.addEventListener("wheel", cleanup, { passive: true });
+    window.addEventListener("touchstart", cleanup, { passive: true });
+    window.addEventListener("keydown", onUserKey);
+
+    // Re-align whenever the column grows as images/carousels settle
+    const observer =
+      typeof ResizeObserver !== "undefined" && col
+        ? new ResizeObserver(() => {
+            if (!done) scrollToCard("auto");
+          })
+        : null;
+    observer?.observe(col);
+
+    const onImgSettled = () => {
+      if (done) return;
+      requestAnimationFrame(() => {
+        if (!done) scrollToCard("auto");
+        remaining -= 1;
+        if (remaining <= 0) {
+          // One extra frame for syncTrackHeight(), then stop watching
+          requestAnimationFrame(cleanup);
+        }
+      });
+    };
+
+    pendingImgs.forEach((img) => {
+      img.addEventListener("load", onImgSettled, { once: true });
+      img.addEventListener("error", onImgSettled, { once: true });
+    });
+
+    // Safety cutoff so it never hijacks scroll if an image stalls
+    const safetyTimer = setTimeout(cleanup, 4000);
+  }
+
+  // Handle shared deep links on initial page load (?tag=..., ?post=..., &photo=...)
   function applyInitialDeepLink() {
     const params = new URLSearchParams(window.location.search);
     const tagParam = params.get("tag");
@@ -977,9 +1059,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (cardEl) {
-          requestAnimationFrame(() => {
-            cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          });
+          scrollToDeepLinkedCard(cardEl);
         }
 
         if (!Number.isNaN(photoParam) && photoParam >= 1) {
