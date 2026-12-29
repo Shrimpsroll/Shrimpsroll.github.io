@@ -91,6 +91,7 @@ const POSTS = [
     date: "08-12-2026",
     tags: ["Landscape"],
     description: "",
+    featured: true,
     images: [
       {
         src: "images/08-12-2026/08-12-2026 - 002.jpg",

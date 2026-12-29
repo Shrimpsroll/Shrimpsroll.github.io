@@ -271,28 +271,40 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Count individual photos per collection so counts match the footer total
+  // Count individual photos per collection so counts match the footer total
   function getCategoryCounts() {
     const photoCounts = { All: 0 };
+    let highlightsCount = 0;
 
     POSTS.forEach((post) => {
       const count = (post.images || []).length;
       photoCounts.All += count;
+      if (post.featured) {
+        highlightsCount += count;
+      }
       getPostTags(post).forEach((tag) => {
+        if (tag.toLowerCase() === "highlights") return;
         photoCounts[tag] = (photoCounts[tag] || 0) + count;
       });
     });
 
+    if (highlightsCount > 0) {
+      photoCounts.Highlights = highlightsCount;
+    }
+
     return photoCounts;
   }
 
-  function renderFilters() {
+ function renderFilters() {
     const photoCounts = getCategoryCounts();
     totalPhotosEl.textContent = `${photoCounts.All} ${photoCounts.All === 1 ? "photo" : "photos"}`;
 
+    const hasHighlights = Boolean(photoCounts.Highlights);
     const categories = [
       "All",
+      ...(hasHighlights ? ["Highlights"] : []),
       ...Object.keys(photoCounts)
-        .filter((cat) => cat !== "All")
+        .filter((cat) => cat !== "All" && cat !== "Highlights")
         .sort((a, b) => photoCounts[b] - photoCounts[a] || a.localeCompare(b))
     ];
 
@@ -333,7 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const article = document.createElement("article");
     article.className = "post-card";
     article.dataset.postSlug = postSlug;
-    if (post.featured) {
+    if (post.featured && activeCategory === "All") {
       article.classList.add("post-card--featured");
     }
 
@@ -518,10 +530,12 @@ document.addEventListener("DOMContentLoaded", () => {
     activeTrackSyncs = [];
     currentColCount = getColCount();
 
-    const filtered = (
+   const filtered = (
       activeCategory === "All"
         ? [...POSTS]
-        : POSTS.filter((p) => getPostTags(p).includes(activeCategory))
+        : activeCategory === "Highlights"
+          ? POSTS.filter((p) => Boolean(p.featured))
+          : POSTS.filter((p) => getPostTags(p).includes(activeCategory))
     ).sort((a, b) => {
       const timeA = parseDate(a.date)?.getTime() || 0;
       const timeB = parseDate(b.date)?.getTime() || 0;
@@ -552,7 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const isPriorityPost = idx < 2;
       const card = createPostCard(post, isPriorityPost);
 
-      if (post.featured && currentColCount > 1) {
+     if (post.featured && activeCategory === "All" && currentColCount > 1) {
         currentGroupCols = null; // Close current 2-col group
         feedEl.appendChild(card); // Render full-width
       } else {
