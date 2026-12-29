@@ -405,6 +405,32 @@ a {
   white-space: pre-line;
 }
 
+/* Location Line (Post Card & Lightbox) */
+.post-location {
+  margin-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.lightbox-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.post-location svg,
+.lightbox-location svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
 .noscript-msg {
   color: var(--text-secondary);
   font-size: 0.95rem;

@@ -1,3 +1,9 @@
+/*
+Author: Aidan Puller
+Created: 13-12-2026
+Updated: 28-12-2026
+*/
+
 document.addEventListener("DOMContentLoaded", () => {
   const feedEl = document.getElementById("feed");
   const filterNavEl = document.getElementById("category-filters");
@@ -18,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxTitle = document.getElementById("lightbox-title");
   const lightboxDetails = document.getElementById("lightbox-details");
+  const lightboxLocation = document.getElementById("lightbox-location");
   const lightboxDescription = document.getElementById("lightbox-description");
   const lightboxCounter = document.getElementById("lightbox-counter");
   const lightboxShare = document.getElementById("lightbox-share");
@@ -28,6 +35,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxThumbs = document.getElementById("lightbox-thumbs");
 
   lightboxImg.draggable = false;
+
+  const LOCATION_PIN_SVG = `
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+      <circle cx="12" cy="10" r="3"></circle>
+    </svg>
+  `;
+
+  function setLocationContent(el, locationText) {
+    el.innerHTML = LOCATION_PIN_SVG;
+    const textSpan = document.createElement("span");
+    textSpan.textContent = locationText;
+    el.appendChild(textSpan);
+  }
 
   let activeCategory = "All";
   let currentColCount = getColCount();
@@ -80,22 +101,28 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${dir}web/${file}`;
   }
 
-  // Normalize image entries so posts.js accepts strings and { src, fullSrc, alt, details, description }
+  // Normalize image entries so posts.js accepts strings and { src, fullSrc, alt, details, description, location }
   function normalizeImages(post) {
     const raw = post.images || [];
     const defaultDetails = post.details || "";
+    const defaultLocation = post.location ? String(post.location).trim() : "";
 
     return raw.map((item, idx) => {
       const isStr = typeof item === "string";
       const rawSrc = isStr ? item : item.src;
       const hasExplicitFull = !isStr && Boolean(item.fullSrc);
+      const imageLocation =
+        !isStr && item.location !== undefined
+          ? String(item.location).trim()
+          : defaultLocation;
 
       return {
         src: hasExplicitFull ? rawSrc : toWebSrc(rawSrc),
         fullSrc: hasExplicitFull ? item.fullSrc : rawSrc,
         alt: (!isStr && item.alt) || `${post.title || "Photograph"} (${idx + 1} of ${raw.length})`,
         details: (!isStr && item.details) ?? defaultDetails,
-        description: (!isStr && item.description) || ""
+        description: (!isStr && item.description) || "",
+        location: imageLocation
       };
     });
   }
@@ -226,7 +253,8 @@ document.addEventListener("DOMContentLoaded", () => {
         name: post.title || "Photograph",
         description: img.description || img.alt || post.description || "",
         contentUrl: new URL(img.src, window.location.href).href,
-        datePublished: post.date || undefined
+        datePublished: post.date || undefined,
+        contentLocation: img.location ? { "@type": "Place", name: img.location } : undefined
       }))
     );
 
@@ -294,11 +322,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Clean post card: photo -> title + date + share -> overall caption (per-image captions live in lightbox only)
+  // Clean post card: photo -> title + date + share -> location -> overall caption (per-image captions live in lightbox only)
   function createPostCard(post, isPriorityPost = false) {
     const images = normalizeImages(post);
     const total = images.length;
     const postSlug = getPostSlug(post);
+    const postLocation = post.location ? String(post.location).trim() : "";
     let currentIndex = 0;
 
     const article = document.createElement("article");
@@ -464,6 +493,14 @@ document.addEventListener("DOMContentLoaded", () => {
     header.append(titleEl, headerRight);
     article.appendChild(header);
 
+    // Location (shown right above description)
+    if (postLocation) {
+      const locationEl = document.createElement("p");
+      locationEl.className = "post-location";
+      setLocationContent(locationEl, postLocation);
+      article.appendChild(locationEl);
+    }
+
     // Overall Post Caption
     if (post.description) {
       const descEl = document.createElement("p");
@@ -475,7 +512,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return article;
   }
 
-  // Distribute newest posts across masonry columns left-to-right
   // Distribute newest posts across masonry columns, breaking for full-width featured posts
   function renderFeed() {
     feedEl.innerHTML = "";
@@ -525,7 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
         groupIdx++;
       }
     });
-  } 
+  }
 
   // Re-render masonry across breakpoints, or re-sync carousel heights within the same breakpoint
   window.addEventListener("resize", () => {
@@ -550,7 +586,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  // Lightbox (EXIF, per-image description, download, share, thumbnails, zoom/pan, preloading & touch swipes)
+  // Lightbox (EXIF, location, per-image description, download, share, thumbnails, zoom/pan, preloading & touch swipes)
   const exifCache = new Map();
   let lightboxRequestId = 0;
 
@@ -743,6 +779,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const downloadUrl = current.fullSrc || current.src;
     lightboxDownload.href = downloadUrl;
     lightboxDownload.setAttribute("download", getDownloadFilename(downloadUrl));
+
+    // Update location (uses image.location if set, otherwise inherits post.location)
+    if (lightboxLocation) {
+      if (current.location) {
+        setLocationContent(lightboxLocation, current.location);
+        lightboxLocation.style.display = "";
+      } else {
+        lightboxLocation.innerHTML = "";
+        lightboxLocation.style.display = "none";
+      }
+    }
 
     // Update per-image description (visible only in lightbox)
     if (current.description) {
@@ -1052,7 +1099,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const safetyTimer = setTimeout(cleanup, 4000);
   }
 
-  // Handle shared deep links on initial page load (?tag=..., ?post=..., &photo=...)
   function applyInitialDeepLink() {
     const params = new URLSearchParams(window.location.search);
     const tagParam = params.get("tag");

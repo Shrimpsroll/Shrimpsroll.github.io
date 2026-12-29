@@ -40,7 +40,7 @@ exit /b
 echo "%~dp1" | find /i "\web\" >nul
 if not errorlevel 1 exit /b
 
-magick "%~1" -quality 92 -define preserve-timestamp=true "%~dpn1.jpg"
+magick "%~1" -quality 90 -define preserve-timestamp=true "%~dpn1.jpg"
 if exist "%~dpn1.jpg" (
     exiftool -overwrite_original -P -tagsfromfile "%~1" -all:all -icc_profile "%~dpn1.jpg" >nul
     if not errorlevel 1 del /q "%~1"

@@ -23,6 +23,7 @@
          details: "13mm · f/1.4 · 1/60s · ISO 800",     // Optional — overrides post details & auto-EXIF for this photo
          fullSrc: "images/20-12-2026/custom-full.jpg"   // Optional — manual download override (disables auto web/ lookup)
          featured: true
+         Location: "Sydney, Australia" // Optional — overrides auto-EXIF for this photo
        }
      ]
    },
@@ -68,43 +69,51 @@ const POSTS = [
     images: [
       {
         src: "images/07-11-2026/07-11-2026 - 001.jpg",
+        location: "Hotel Wangi, NSW"
       },
       {
         src: "images/07-11-2026/07-11-2026 - 002.jpg",
+        location: "Hotel Wangi, NSW"
       },
       {
         src: "images/07-11-2026/07-11-2026 - 003.jpg",
+        location: "Hotel Wangi, NSW"
       },
       {
         src: "images/07-11-2026/07-11-2026 - 004.jpg",
+        location: "Hotel Wangi, NSW"
       },
     ]
   },
 
   {
-    title: "Budgewoi Beach 2100",
+    title: "Hargraves Beach 2100",
     date: "08-12-2026",
     tags: ["Landscape"],
     description: "",
     images: [
       {
         src: "images/08-12-2026/08-12-2026 - 001.jpg",
+        alt: "Hargraves Beach at night",
+        location: "Hargraves Beach, NSW"
       },
+      {
+        src: "images/08-12-2026/08-12-2026 - 002.jpg",
+        alt: "Hargraves Beach at night",
+        location: "Hargraves Beach, NSW"
+      }
     ]
   },
 
   {
     title: "Carnival Adventure 2026",
     date: "11-05-2026",
-    tags: ["Holiday", "Portrait"],
-    description: "",
+    tags: ["Holiday"],
+    description: "This was taken during my holiday in 2026 with my mates.",
     images: [
       {
         src: "images/11-05-2026/11-05-2026 - 001.jpg",
-        description: "William Mackinnon"
-      },
-      {
-        src: "images/11-05-2026/11-05-2026 - 002.jpg",
+        location: "Mystery/Inyeug Island"
       },
     ]
   },
@@ -117,6 +126,7 @@ const POSTS = [
     images: [
       {
         src: "images/11-08-2023/11-08-2023 - 001.jpg",
+        location: "Nelson Bay, NSW"
       },
     ]
   },
@@ -129,9 +139,11 @@ const POSTS = [
     images: [
       {
         src: "images/22-03-2024/22-03-2024 - 001.jpg",
+        location: "Barangaroo, NSW"
       },
       {
         src: "images/22-03-2024/22-03-2024 - 002.jpg",
+        location: "Barangaroo, NSW"
       },
     ]
   },
@@ -144,9 +156,26 @@ const POSTS = [
     images: [
       {
         src: "images/26-11-2026/26-11-2026 - 003.jpg",
+        alt: "Power station smoke stack",
+        location: "Wangi Power Station, NSW"
       },
       {
         src: "images/26-11-2026/26-11-2026 - 007.jpg",
+        alt: "Inside of the power station",
+        location: "Wangi Power Station, NSW"
+      },
+    ]
+  },
+  {
+    title: "A walk Down College Drive",
+    date: "29-09-2023",
+    tags: ["Landscape"],
+    description: "Taken on a walk down College Drive, Avondale University",
+    images: [
+      {
+        src: "images/29-09-2023/29-09-2023 - 001.jpg",
+        description: "This photo was reviewed by Verity Milligan on Photocrowd",
+        location: "Avondale University, NSW",
       },
     ]
   },
