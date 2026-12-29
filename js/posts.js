@@ -93,15 +93,15 @@ const POSTS = [
     description: "",
     images: [
       {
-        src: "images/08-12-2026/08-12-2026 - 001.jpg",
+        src: "images/08-12-2026/08-12-2026 - 002.jpg",
         alt: "Hargraves Beach at night",
         location: "Hargraves Beach, NSW"
       },
       {
-        src: "images/08-12-2026/08-12-2026 - 002.jpg",
+        src: "images/08-12-2026/08-12-2026 - 001.jpg",
         alt: "Hargraves Beach at night",
         location: "Hargraves Beach, NSW"
-      }
+      },
     ]
   },
 
